@@ -1,15 +1,15 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useBottomBarSafeAreaStyle } from '@/components/safe-area';
 
 import { colors, fonts } from '@/constants/curio-theme';
 
 export function CurioBottomBar({ active = 'saved' }: { active?: 'saved' | 'priorities' }) {
-  const insets = useSafeAreaInsets();
+  const safeAreaStyle = useBottomBarSafeAreaStyle();
 
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
-      <Pressable accessibilityRole="tab" accessibilityState={{ selected: active === 'saved' }} onPress={() => router.replace('/')} style={styles.tab}>
+    <View style={[styles.bar, safeAreaStyle]}>
+      <Pressable accessibilityLabel="Library" accessibilityRole="tab" accessibilityState={{ selected: active === 'saved' }} aria-selected={active === 'saved'} onPress={() => router.replace('/')} style={styles.tab}>
         <Text style={active === 'saved' ? styles.activeIcon : styles.icon}>⌂</Text>
         <Text style={active === 'saved' ? styles.activeLabel : styles.label}>Library</Text>
       </Pressable>
@@ -17,8 +17,10 @@ export function CurioBottomBar({ active = 'saved' }: { active?: 'saved' | 'prior
         <Text style={styles.addIcon}>＋</Text>
       </Pressable>
       <Pressable
+        accessibilityLabel="For you"
         accessibilityRole="tab"
         accessibilityState={{ selected: active === 'priorities' }}
+        aria-selected={active === 'priorities'}
         onPress={() => router.replace('/priorities')}
         style={styles.tab}>
         <Text style={active === 'priorities' ? styles.activeIcon : styles.icon}>✦</Text>

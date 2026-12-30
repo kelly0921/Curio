@@ -11,7 +11,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView } from '@/components/safe-area';
 
 import { CurioBrand } from '@/components/curio-brand';
 import { InstagramMediaDiscovery } from '@/components/instagram-media-discovery';

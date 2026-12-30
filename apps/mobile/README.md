@@ -20,7 +20,7 @@ The Expo app is Curio's primary capture and browsing experience. It keeps the ex
 - Account data export and confirmed deletion controls
 - Installable web app metadata, safe app-shell caching, offline fallback, and in-app update prompts
 
-The native app uses stable Expo SDK 57 and configures `expo-sharing` as an incoming iOS Share Extension and Android share intent target. A signed development or preview build can appear as **Curio** in the system share sheet and accept a source link, accompanying text, image, or video without asking the user to choose folders or tags. Expo Go cannot contain Curio's custom native extension, so use it only for ordinary UI previewing; validate incoming sharing in an installable build before inviting testers.
+The native app uses stable Expo SDK 58 and configures `expo-sharing` as an incoming iOS Share Extension and Android share intent target. A signed development or preview build can appear as **Curio** in the system share sheet and accept a source link, accompanying text, image, or video without asking the user to choose folders or tags. Expo Go cannot contain Curio's custom native extension, so use it only for ordinary UI previewing; validate incoming sharing in an installable build before inviting testers.
 
 ## Prerequisites
 
@@ -81,7 +81,7 @@ On iPhone, open the deployed URL in Safari, tap **Share**, then **Add to Home Sc
 
 ## Build the native mobile client
 
-Use a development build for native behavior that Expo Go cannot provide. The SDK 57 configuration generates Curio's iOS Share Extension, App Group entitlement, and Android `ACTION_SEND`/`ACTION_SEND_MULTIPLE` intent filters during the native build.
+Use a development build for native behavior that Expo Go cannot provide. The SDK 58 configuration generates Curio's iOS Share Extension, App Group entitlement, and Android `ACTION_SEND`/`ACTION_SEND_MULTIPLE` intent filters during the native build.
 
 ```powershell
 Set-Location apps/mobile
@@ -145,4 +145,4 @@ node node_modules/expo/bin/cli config --type public
 - Add automated alert delivery; structured Cloudflare logs, readiness checks, a dead-letter queue, per-user beta rate limits, privacy notice, export, and deletion are now present.
 - Replace the template app icon and finalize store metadata.
 
-Current implementation uses stable Expo SDK 57 and follows the official Expo guidance for [monorepos](https://docs.expo.dev/guides/monorepos/), [SDK 57 incoming sharing](https://docs.expo.dev/versions/v57.0.0/sdk/sharing/), and [development builds](https://docs.expo.dev/build/setup/). Expo currently marks incoming sharing experimental, so physical-device testing remains a release gate—especially on iOS, where the extension opens the main app to finish capture.
+Current implementation uses stable Expo SDK 58 and follows the official Expo guidance for [monorepos](https://docs.expo.dev/guides/monorepos/), [SDK 58 incoming sharing](https://docs.expo.dev/versions/v58.0.0/sdk/sharing/), and [development builds](https://docs.expo.dev/build/setup/). Expo currently marks incoming sharing experimental, so physical-device testing remains a release gate—especially on iOS, where the extension opens the main app to finish capture.

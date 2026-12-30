@@ -1,5 +1,7 @@
 import { PropsWithChildren, createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { SafeAreaView } from '@/components/safe-area';
 
 import { colors, fonts, shadows } from '@/constants/curio-theme';
 import { authClient } from '@/lib/auth-client';
