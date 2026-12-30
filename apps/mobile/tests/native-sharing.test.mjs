@@ -14,8 +14,8 @@ function sharingPluginOptions() {
 }
 
 test('uses an Expo release with incoming sharing support', () => {
-  assert.match(packageJson.dependencies.expo, /(?:\^|~)57\./u);
-  assert.match(packageJson.dependencies['expo-sharing'], /(?:\^|~)57\./u);
+  assert.match(packageJson.dependencies.expo, /(?:\^|~)58\./u);
+  assert.match(packageJson.dependencies['expo-sharing'], /(?:\^|~)58\./u);
 });
 
 test('registers Curio for low-friction mobile link and media sharing', () => {

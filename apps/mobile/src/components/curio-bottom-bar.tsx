@@ -1,14 +1,14 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useBottomBarSafeAreaStyle } from '@/components/safe-area';
 
 import { colors, fonts } from '@/constants/curio-theme';
 
 export function CurioBottomBar({ active = 'saved' }: { active?: 'saved' | 'priorities' }) {
-  const insets = useSafeAreaInsets();
+  const safeAreaStyle = useBottomBarSafeAreaStyle();
 
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 10) }]}>
+    <View style={[styles.bar, safeAreaStyle]}>
       <Pressable accessibilityRole="tab" accessibilityState={{ selected: active === 'saved' }} onPress={() => router.replace('/')} style={styles.tab}>
         <Text style={active === 'saved' ? styles.activeIcon : styles.icon}>⌂</Text>
         <Text style={active === 'saved' ? styles.activeLabel : styles.label}>Library</Text>

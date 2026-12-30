@@ -1,7 +1,6 @@
 import { Stack } from 'expo-router';
-import Head from 'expo-router/head';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider } from '@/components/safe-area';
 
 import { colors } from '@/constants/curio-theme';
 import { PwaRuntime } from '@/components/pwa-runtime';
@@ -10,15 +9,8 @@ import { CurioAuthGate, CurioAuthProvider } from '@/lib/curio-auth';
 export default function RootLayout() {
   return (
     <CurioAuthProvider>
-      <Head>
-        <title>Curio · Keep what sparks you</title>
-        <meta
-          name="description"
-          content="Turn the useful things you save into clear, researched knowledge you can find again."
-        />
-      </Head>
-      <CurioAuthGate>
-        <SafeAreaProvider>
+      <SafeAreaProvider>
+        <CurioAuthGate>
           <StatusBar style="dark" />
           <Stack
             screenOptions={{
@@ -36,8 +28,8 @@ export default function RootLayout() {
             <Stack.Screen name="item/[id]" />
             <Stack.Screen name="resource/[id]" />
           </Stack>
-        </SafeAreaProvider>
-      </CurioAuthGate>
+        </CurioAuthGate>
+      </SafeAreaProvider>
       <PwaRuntime />
     </CurioAuthProvider>
   );

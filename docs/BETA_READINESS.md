@@ -18,7 +18,7 @@ This milestone is about reliability and evidence. It does not add quizzes, more 
 - Production invite enforcement fails closed when the allowlist is empty unless `CURIO_ALLOW_ANY_GOOGLE_USER=true` is set explicitly.
 - Create, research-refresh, and deep-dive endpoints have atomic, per-user D1 rate limits.
 - Pull requests and `main` pushes run tests, lint, typechecking, and an authenticated clean-cache PWA export in GitHub Actions.
-- The Expo SDK 57 client configures **Share to Curio** for links, text, images, and videos on iOS and Android, while preserving **Copy link → open Curio → paste** as the fallback.
+- The Expo SDK 58 client configures **Share to Curio** for links, text, images, and videos on iOS and Android, while preserving **Copy link → open Curio → paste** as the fallback.
 - The route, payload parser, retry experience, iOS Share Extension, and Android intent filters are implemented. A signed build and physical-device matrix remain required before calling the feature beta-ready.
 
 ## One journey to validate

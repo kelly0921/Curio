@@ -1,11 +1,12 @@
-import { ScrollViewStyleReset } from 'expo-router/html';
+import { ScrollViewStyleReset, useServerDocumentContext } from 'expo-router/html';
 import type { PropsWithChildren } from 'react';
 
 import { colors } from '@/constants/curio-theme';
 
 export default function Root({ children }: PropsWithChildren) {
+  const { headNodes, bodyNodes, htmlAttributes, bodyAttributes } = useServerDocumentContext();
   return (
-    <html lang="en">
+    <html {...htmlAttributes} lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
@@ -14,6 +15,8 @@ export default function Root({ children }: PropsWithChildren) {
           content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover"
         />
         <meta name="theme-color" content={colors.canvas} />
+        <title>Curio · Keep what sparks you</title>
+        <meta name="description" content="Turn the useful things you save into clear, researched knowledge you can find again." />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -22,9 +25,20 @@ export default function Root({ children }: PropsWithChildren) {
         <link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="192x192" href="/pwa/icon-192.png" />
         <ScrollViewStyleReset />
-        <style>{`\n+          [role="button"]:focus-visible,\n+          [role="tab"]:focus-visible,\n+          input:focus-visible {\n+            outline: 3px solid ${colors.success};\n+            outline-offset: 3px;\n+          }\n+        `}</style>
+        <style>{`
+          [role="button"]:focus-visible,
+          [role="tab"]:focus-visible,
+          input:focus-visible {
+            outline: 3px solid ${colors.success};
+            outline-offset: 3px;
+          }
+        `}</style>
+        {headNodes}
       </head>
-      <body>{children}</body>
+      <body {...bodyAttributes}>
+        {children}
+        {bodyNodes}
+      </body>
     </html>
   );
 }
