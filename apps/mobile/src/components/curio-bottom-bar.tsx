@@ -9,7 +9,7 @@ export function CurioBottomBar({ active = 'saved' }: { active?: 'saved' | 'prior
 
   return (
     <View style={[styles.bar, safeAreaStyle]}>
-      <Pressable accessibilityLabel="Library" accessibilityRole="tab" accessibilityState={{ selected: active === 'saved' }} onPress={() => router.replace('/')} style={styles.tab}>
+      <Pressable accessibilityLabel="Library" accessibilityRole="tab" accessibilityState={{ selected: active === 'saved' }} aria-selected={active === 'saved'} onPress={() => router.replace('/')} style={styles.tab}>
         <Text style={active === 'saved' ? styles.activeIcon : styles.icon}>⌂</Text>
         <Text style={active === 'saved' ? styles.activeLabel : styles.label}>Library</Text>
       </Pressable>
@@ -20,6 +20,7 @@ export function CurioBottomBar({ active = 'saved' }: { active?: 'saved' | 'prior
         accessibilityLabel="For you"
         accessibilityRole="tab"
         accessibilityState={{ selected: active === 'priorities' }}
+        aria-selected={active === 'priorities'}
         onPress={() => router.replace('/priorities')}
         style={styles.tab}>
         <Text style={active === 'priorities' ? styles.activeIcon : styles.icon}>✦</Text>
