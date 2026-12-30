@@ -80,7 +80,9 @@ test('authenticated navigation survives hydration and modal close', async ({ pag
   await expect(page).toHaveURL(`${origin}/`);
   await page.getByRole('tab', { name: 'For you', exact: true }).click();
   await expect(page).toHaveURL(/\/priorities$/);
+  await expect(page.getByRole('tab', { name: 'For you', exact: true })).toHaveAttribute('aria-selected', 'true');
   await page.getByRole('tab', { name: 'Library', exact: true }).click();
+  await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
   await expect(page.getByText('Start one living resource', { exact: true })).toBeVisible();
   await assertLayoutAndRequests(page, observed);
 });
