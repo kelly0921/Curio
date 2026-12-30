@@ -3,8 +3,8 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "dependencies": {
-    "@better-auth/expo": "^1.7.5",
-    "better-auth": "^1.7.5",
+    "@better-auth/expo": "1.7.32",
+    "better-auth": "1.7.32",
     "expo": "^57.0.25",
     "expo-constants": "~57.0.19",
     "expo-dev-client": "~57.0.19",
@@ -54,7 +54,10 @@
   },
   "overrides": {
     "postcss": "8.5.26",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "@expo/fingerprint": {
+      "minimatch": "11.0.31"
+    }
   },
   "private": true
 }
